@@ -89,8 +89,7 @@ class Renderer():
 
         # ใช้ Pool ร่วมกับ tqdm เพื่อแสดง ETA
         with mp.Pool(mp.cpu_count()) as pool:
-            # imap_unordered จะช่วยให้ tqdm อัปเดตได้เรียลไทม์เมื่อมีงานใดงานหนึ่งเสร็จ
-            # ต่างจาก map ปกติที่ต้องรอก้อนใหญ่เสร็จพร้อมกัน
+            # imap_unordered เพื่อช่วยให้ tqdm อัปเดตเรียลไทม์เมื่อมีงานใดงานหนึ่งเสร็จ
             results = list(tqdm(
                 pool.imap_unordered(render_row, tasks), 
                 total=height, 
